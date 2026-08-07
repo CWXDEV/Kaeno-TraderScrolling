@@ -2,44 +2,63 @@
 
   <PropertyGroup>
     <TargetFramework>netstandard2.1</TargetFramework>
-      <Version>4.0.0</Version>
-      <LangVersion>latest</LangVersion>
+    <Version>4.1.0</Version>
+    <LangVersion>latest</LangVersion>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <!-- Override with /p:SPTDir=... if your SPT install is elsewhere -->
+    <SPTDir Condition="'$(SPTDir)' == ''">D:\SPT</SPTDir>
   </PropertyGroup>
 
   <ItemGroup>
     <Reference Include="0Harmony">
-      <HintPath>C:\Repos\MegaMod\shared\0Harmony.dll</HintPath>
+      <HintPath>$(SPTDir)\BepInEx\core\0Harmony.dll</HintPath>
+      <Private>false</Private>
     </Reference>
-    <Reference Include="spt-Reflection">
-      <HintPath>C:\Repos\MegaMod\shared\spt-reflection.dll</HintPath>
+    <Reference Include="spt-reflection">
+      <HintPath>$(SPTDir)\BepInEx\plugins\spt\spt-reflection.dll</HintPath>
+      <Private>false</Private>
     </Reference>
     <Reference Include="Assembly-CSharp">
-      <HintPath>C:\Repos\MegaMod\shared\Assembly-CSharp.dll</HintPath>
+      <HintPath>$(SPTDir)\EscapeFromTarkov_Data\Managed\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
     </Reference>
     <Reference Include="BepInEx">
-      <HintPath>C:\Repos\MegaMod\shared\BepInEx.dll</HintPath>
+      <HintPath>$(SPTDir)\BepInEx\core\BepInEx.dll</HintPath>
+      <Private>false</Private>
     </Reference>
     <Reference Include="Comfort">
-      <HintPath>C:\Repos\MegaMod\shared\Comfort.dll</HintPath>
+      <HintPath>$(SPTDir)\EscapeFromTarkov_Data\Managed\Comfort.dll</HintPath>
+      <Private>false</Private>
     </Reference>
     <Reference Include="Newtonsoft.Json">
-      <HintPath>C:\Repos\MegaMod\shared\Newtonsoft.Json.dll</HintPath>
+      <HintPath>$(SPTDir)\EscapeFromTarkov_Data\Managed\Newtonsoft.Json.dll</HintPath>
+      <Private>false</Private>
     </Reference>
     <Reference Include="Sirenix.Serialization">
-      <HintPath>C:\Repos\MegaMod\shared\Sirenix.Serialization.dll</HintPath>
+      <HintPath>$(SPTDir)\EscapeFromTarkov_Data\Managed\Sirenix.Serialization.dll</HintPath>
+      <Private>false</Private>
     </Reference>
     <Reference Include="UnityEngine">
-      <HintPath>C:\Repos\MegaMod\shared\UnityEngine.dll</HintPath>
+      <HintPath>$(SPTDir)\EscapeFromTarkov_Data\Managed\UnityEngine.dll</HintPath>
+      <Private>false</Private>
     </Reference>
     <Reference Include="UnityEngine.CoreModule">
-      <HintPath>C:\Repos\MegaMod\shared\UnityEngine.CoreModule.dll</HintPath>
+      <HintPath>$(SPTDir)\EscapeFromTarkov_Data\Managed\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
     </Reference>
     <Reference Include="UnityEngine.UI">
-      <HintPath>C:\Repos\MegaMod\shared\UnityEngine.UI.dll</HintPath>
+      <HintPath>$(SPTDir)\EscapeFromTarkov_Data\Managed\UnityEngine.UI.dll</HintPath>
+      <Private>false</Private>
     </Reference>
     <Reference Include="UnityEngine.UIModule">
-      <HintPath>C:\Repos\MegaMod\shared\UnityEngine.UIModule.dll</HintPath>
+      <HintPath>$(SPTDir)\EscapeFromTarkov_Data\Managed\UnityEngine.UIModule.dll</HintPath>
+      <Private>false</Private>
     </Reference>
   </ItemGroup>
+
+  <Target Name="PostBuild" AfterTargets="PostBuildEvent">
+    <MakeDir Directories="$(SPTDir)\BepInEx\plugins" Condition="Exists('$(SPTDir)\BepInEx')" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(SPTDir)\BepInEx\plugins" SkipUnchangedFiles="true" Condition="Exists('$(SPTDir)\BepInEx\plugins')" />
+  </Target>
 
 </Project>
